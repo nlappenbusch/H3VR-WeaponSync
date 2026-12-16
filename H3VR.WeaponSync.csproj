@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Build on a machine with H3VR + r2modman (BepInEx) installed:
+      dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\H3VR" -p:Prof="%APPDATA%\r2modmanPlus-local\H3VR\profiles\Default1" -p:PublicizedAsm="...\Assembly-CSharp.dll"
+    PublicizedAsm must point to a publicized Assembly-CSharp.dll (private members made public), like the one H3MP builds against.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>H3VR.WeaponSync</AssemblyName>
+    <RootNamespace>H3VRWeaponSync</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.1.0</Version>
+    <NoWarn>CS0618;CS0414;CS0169;CS0649;CS0168;CS0219;CS0162</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">D:\SteamLibrary\steamapps\common\H3VR</GameDir>
+    <Prof Condition="'$(Prof)' == ''">$(APPDATA)\r2modmanPlus-local\H3VR\profiles\Default1</Prof>
+    <PublicizedAsm Condition="'$(PublicizedAsm)' == ''">C:\Users\Nils\h3mp_build\libs\Assembly-CSharp.dll</PublicizedAsm>
+    <H3MPDll Condition="'$(H3MPDll)' == ''">$(Prof)\BepInEx\plugins\nlappenbusch-H3MP_Rotwieners\H3MP.dll</H3MPDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(PublicizedAsm)</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(GameDir)\h3vr_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameDir)\h3vr_Data\Managed\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(Prof)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Prof)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="H3MP"><HintPath>$(H3MPDll)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

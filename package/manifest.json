@@ -1,0 +1,12 @@
+{
+	"name":"H3VR_WeaponSync",
+	"author":"nlappenbusch",
+	"version_number":"0.1.0",
+	"description":"Experimental H3MP add-on: syncs weapon operating state (revolver cylinder, hammer, safety, slide/bolt lock, levers) between players.",
+	"website_url":"https://github.com/nlappenbusch/H3VR-WeaponSync",
+	"dependencies":
+	[
+		"BepInEx-BepInExPack_H3VR-5.4.1700",
+		"nlappenbusch-H3MP_Rotwieners-1.14.5"
+	]
+}
