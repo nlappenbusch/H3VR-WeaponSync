@@ -1,5 +1,10 @@
 # H3VR WeaponSync (experimentell)
 
+> **Umgezogen:** Dieser Code ist ab Version 0.2.0 Teil von **H3MP Weapon Sync** im H3MP-Fork:
+> https://github.com/nlappenbusch/H3MP/tree/feature/weapon-sync/weaponsync – Release:
+> https://github.com/nlappenbusch/H3MP/releases/tag/weaponsync-v0.2.0
+> Bitte nur noch dieses Release verwenden; die 0.1.0 hier ist überholt.
+
 Add-on für **H3MP** (H3VR-Multiplayer), das den **Bedienzustand von Waffen** zwischen Spielern synchronisiert:
 Revolvertrommel aus-/eingeklappt, Hahn gespannt, Sicherung, Schlittenfang, von Hand gezogener Schlitten/Verschluss,
 eingerasteter Ladehebel, Feuerwahlhebel, Klappen, Hebel … – also das, was H3MP selbst (noch) nicht überträgt.
